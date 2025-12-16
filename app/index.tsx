@@ -1,43 +1,83 @@
-import { Image, StyleSheet, Text, View } from "react-native";
+import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { products } from "../data/product";
 
 export default function Index() {
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       <Text style={styles.title}>Cookies and beyond Shop</Text>
-      <Text style={styles.description}>
-        Where cookie maniacs gather
-      </Text>
+
+      <Text style={styles.description}>Where cookie maniacs gather</Text>
 
       <Image
-        source={require("assets\images\Cookies.webp")}
+        source={require("../assets/images/Cookies.webp")}
         style={styles.image}
         resizeMode="cover"
       />
-    </View>
+
+      <View style={styles.productsContainer}>
+        {products.map((product) => (
+          <View key={product.id} style={styles.productCard}>
+            <Image source={product.image} style={styles.productImage} />
+            <Text style={styles.productName}>{product.name}</Text>
+            <Text style={styles.productPrice}>{product.price} KD</Text>
+          </View>
+        ))}
+      </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: "center",
-    alignItems: "center",   
     padding: 24,
-    gap: 12,
   },
   title: {
     textAlign: "center",
     fontSize: 28,
     fontWeight: "700",
+    marginBottom: 8,
   },
   description: {
-    fontSize: 16,
     textAlign: "center",
-    opacity: 0.8,
+    fontSize: 16,
+    opacity: 0.7,
+    marginBottom: 16,
   },
   image: {
-    width: 220,
-    height: 220,
+    width: 250,
+    height: 180,
+    alignSelf: "center",
     borderRadius: 16,
+    marginBottom: 20,
+  },
+  productsContainer: {
+    flexDirection: "row",
+    justifyContent: "center",
+    gap: 16,
+    marginBottom: 30,
+  },
+  productCard: {
+    width: 140,
+    backgroundColor: "#f5f5f5",
+    padding: 12,
+    borderRadius: 12,
+    alignItems: "center",
+  },
+  productImage: {
+    width: 100,
+    height: 100,
+    borderRadius: 10,
+    marginBottom: 8,
+  },
+  productName: {
+    fontSize: 14,
+    fontWeight: "600",
+    textAlign: "center",
+  },
+  productPrice: {
+    fontSize: 14,
+    marginTop: 4,
+    opacity: 0.8,
   },
 });
