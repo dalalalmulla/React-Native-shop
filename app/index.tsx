@@ -1,20 +1,19 @@
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
-import { products } from "../data/product";
+import { products } from "@/data/product";
+import { Image, StyleSheet, Text, View } from "react-native";
 
 export default function Index() {
   return (
-    <ScrollView style={styles.container}>
-      <Text style={styles.title}>Cookies and beyond Shop</Text>
-
-      <Text style={styles.description}>Where cookie maniacs gather</Text>
-
+    <View style={styles.container}>
+      {/* Header */}
       <Image
-        source={require("../assets/images/Cookies.webp")}
-        style={styles.image}
-        resizeMode="cover"
+        style={styles.headerImg}
+        source={require("../assets/images/Product1.jpg")}
       />
+      <Text style={styles.title}>Cookies and Beyond</Text>
+      <Text style={styles.description}>where cookies are made</Text>
 
-      <View style={styles.productsContainer}>
+      {/* Products */}
+      <View style={styles.productRow}>
         {products.map((product) => (
           <View key={product.id} style={styles.productCard}>
             <Image source={product.image} style={styles.productImage} />
@@ -23,7 +22,7 @@ export default function Index() {
           </View>
         ))}
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
@@ -31,6 +30,12 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     padding: 24,
+  },
+  headerImg: {
+    width: "100%",
+    height: 180,
+    borderRadius: 16,
+    marginBottom: 16,
   },
   title: {
     textAlign: "center",
@@ -44,18 +49,11 @@ const styles = StyleSheet.create({
     opacity: 0.7,
     marginBottom: 16,
   },
-  image: {
-    width: 250,
-    height: 180,
-    alignSelf: "center",
-    borderRadius: 16,
-    marginBottom: 20,
-  },
-  productsContainer: {
+  productRow: {
     flexDirection: "row",
+    flexWrap: "wrap",
     justifyContent: "center",
     gap: 16,
-    marginBottom: 30,
   },
   productCard: {
     width: 140,

@@ -1,8 +1,10 @@
-export interface Product {
+import { ImageSourcePropType } from "react-native";
+
+interface Product {
     id: number;
     name: string;
     price: number;
-    image: any;
+    image: ImageSourcePropType;
   }
 
   export const products: Product[] = [
@@ -10,13 +12,20 @@ export interface Product {
       id: 1,
       name: "Chocolate Cookie",
       price: 3.5,
-      image: require("../assets/images/product1.jpg"),
+      image: require("../assets/images/Product2.jpg"),
     },
     {
       id: 2,
       name: "Vanilla Cookie",
       price: 3.0,
-      image: require("../assets/images/product2.webp"),
+      image: require("../assets/images/Product3.jpg"),
+    },
+
+    {
+      id: 3,
+      name: "Sugar Cookie",
+      price: 3.0,
+      image: require("../assets/images/Product4.jpg"),
     },
   ];
-  
+ 
